@@ -92,7 +92,7 @@ the package for Tailwind classes and does not add padding of its own. The left g
 button is plain CSS on the text column (`--kg-gutter`, default the button's size plus a gap), so a
 host box with no padding still shows the button clear of the placeholder and the caret. A host that
 already pads its box on the left sets `--kg-gutter: 0` on an ancestor of the editor and keeps its
-own padding. Nested editors (card captions) have no gutter.
+own padding. The editor's placeholder follows the same gutter, so it starts level with typed text. Nested editors (card captions) have no gutter.
 
 The `--kg-font-size-h2`, `--kg-font-size-h3`, `--kg-font-size-h4` and `--kg-font-size-h5`
 defaults are `3.2rem`, `2.5rem`, `2.2rem` and `2rem`. The editor itself sets `--kg-menu-fit`
