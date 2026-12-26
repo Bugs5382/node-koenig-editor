@@ -6,8 +6,10 @@
 /* The gutter: room on the left of the text column for the "+" button, so the button, the placeholder
    and the caret never overlap and a host needs no padding of its own. It is plain CSS (no utility
    class a host would have to generate). --kg-gutter sets it, 0 turns it off; the default is the
-   button's size (--kg-plus-size) plus a gap. */
-.koenig-lexical [data-kg-gutter] {
+   button's size (--kg-plus-size) plus a gap. The placeholder is drawn beside the text column, not
+   inside it, so it needs the same padding to start where typed text starts (#121). */
+.koenig-lexical [data-kg-gutter],
+.koenig-lexical [data-kg-gutter] ~ [data-kg-placeholder] {
     padding-left: var(--kg-gutter, calc(var(--kg-plus-size, 2.2rem) + 1.2rem));
     box-sizing: border-box;
 }

@@ -240,10 +240,14 @@ export const GalleryViewer = ({
     const rest = all.filter((position) => position !== first);
     for (let i = rest.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [rest[i], rest[j]] = [rest[j] as number, rest[i] as number];
+      const held = rest[i] as number;
+      rest[i] = rest[j] as number;
+      rest[j] = held;
     }
     if (first === null && rest.length > 1 && rest[0] === avoid) {
-      [rest[0], rest[1]] = [rest[1] as number, rest[0] as number];
+      const lead = rest[0] as number;
+      rest[0] = rest[1] as number;
+      rest[1] = lead;
     }
     return { cursor: 0, order: first === null ? rest : [first, ...rest] };
   };
